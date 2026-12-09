@@ -33,7 +33,7 @@ _: {
 
       "obsidian"
 
-      "cursor"
+      "grok-build-app"
       "postman"
       "figma"
 
