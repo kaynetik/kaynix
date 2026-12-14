@@ -87,6 +87,15 @@
 
         zapmenu = final.callPackage ./pkgs/zapmenu {src = zapmenu;};
 
+        # Drop this override once NixOS/nixpkgs#595970 is merged and `nix flake update nixpkgs-darwin` lands anomaly-hex >= 3.8.1.
+        anomaly-hex = prev.anomaly-hex.overrideAttrs (finalAttrs: _old: {
+          version = "3.8.1";
+          src = final.fetchurl {
+            url = "https://github.com/anomalyco/hex/releases/download/v${finalAttrs.version}/hex-${finalAttrs.version}-macos-arm64.zip";
+            hash = "sha256-3GBGh51pBTsXZqPk3WfqqFcmEEspTq5u+CvpVVdApkg=";
+          };
+        });
+
         # swift-collections 1.7.6 links libswiftCompatibilitySpan, which enables
         # an install_name_tool -add_rpath step that fails without header padding
         # ("larger updated load commands do not fit"). Same fix as nixpkgs
