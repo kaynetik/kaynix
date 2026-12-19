@@ -89,10 +89,10 @@
 
         # Drop this override once NixOS/nixpkgs#595970 is merged and `nix flake update nixpkgs-darwin` lands anomaly-hex >= 3.8.1.
         anomaly-hex = prev.anomaly-hex.overrideAttrs (finalAttrs: _old: {
-          version = "3.8.1";
+          version = "3.9.1";
           src = final.fetchurl {
             url = "https://github.com/anomalyco/hex/releases/download/v${finalAttrs.version}/hex-${finalAttrs.version}-macos-arm64.zip";
-            hash = "sha256-3GBGh51pBTsXZqPk3WfqqFcmEEspTq5u+CvpVVdApkg=";
+            hash = "sha256-X/EhwUOHENhYMJBMzwxxALYHrL3KBychZuYjX/JQ4nc=";
           };
         });
 
