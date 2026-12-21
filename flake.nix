@@ -199,6 +199,7 @@
         inherit system specialArgs;
         modules = [
           {nixpkgs.overlays = [kaynixOverlay];}
+          {system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;}
 
           ./modules/nix-core.nix
           ./modules/system.nix
